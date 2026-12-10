@@ -119,13 +119,16 @@ jobs:
         run: |
           rm -rf app/.cxx
           rm -rf app/build
-
+      
       # 12. Build debug APK
       - name: Build debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          chmod +x ./gradlew
-          ./gradlew --no-daemon --max-workers=2 :app:assembleDebug
+          echo "Checking Gradle installation..."
+          gradle --version
+
+          echo "Building DC Trainer..."
+          gradle --no-daemon --max-workers=2 :app:assembleDebug
 
       # 13. Upload APK
       - name: Upload APK
